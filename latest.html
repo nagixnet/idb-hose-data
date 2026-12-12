@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IDB_HOSE</title>
+<style>
+:root{--bg:#eef0f3;--paper:#fff;--ink:#0f1419;--ink2:#2b333d;--muted:#5f6b7a;--rule:#d8dde4;--rule2:#eceff3;--brand:#b3121f;--navy:#0d2440;--up:#0a7d3e;--dn:#c8102e;--warn:#a86300;--link:#0b4f9c;--hl:#f2faf5;--chip:#f3f5f8;--strip:#0f1419;--striptext:#e9edf2}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0a0d11;--paper:#12171e;--ink:#eef2f6;--ink2:#cdd5de;--muted:#8d99a8;--rule:#27303b;--rule2:#1b222b;--brand:#ff4d5e;--navy:#cfe0f5;--up:#3fd17f;--dn:#ff6b6b;--warn:#f0b24a;--link:#6fb3ff;--hl:#0f2419;--chip:#1a212b;--strip:#05070a;--striptext:#d9e0e8}}
+:root[data-theme="dark"]{--bg:#0a0d11;--paper:#12171e;--ink:#eef2f6;--ink2:#cdd5de;--muted:#8d99a8;--rule:#27303b;--rule2:#1b222b;--brand:#ff4d5e;--navy:#cfe0f5;--up:#3fd17f;--dn:#ff6b6b;--warn:#f0b24a;--link:#6fb3ff;--hl:#0f2419;--chip:#1a212b;--strip:#05070a;--striptext:#d9e0e8}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:14.5px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1200px;margin:0 auto;padding:0 16px}
+.serif{font-family:Georgia,"Times New Roman","Noto Serif",serif}
+.qday{background:var(--navy);color:var(--paper)}
+.qday .wrap{padding-top:12px;padding-bottom:12px}
+.qvi{margin:0;font-family:Georgia,serif;font-size:clamp(16px,2.4vw,21px);line-height:1.35}
+.qsrc{margin:4px 0 0;font-size:12px;opacity:.75}
+</style>
+</head>
+<body>
+<header>
+<div style="background:var(--strip);color:var(--striptext);font-size:12.5px">
+<div class="wrap" style="display:flex;gap:22px;overflow-x:auto;white-space:nowrap;padding-top:7px;padding-bottom:7px">
+<span><b>VN-INDEX</b> 1.672,03 <span style="color:#ff6b6b">▼ -13,5% từ đỉnh</span></span>
+<span><b>ĐỘ RỘNG HOSE</b> <span style="color:#3fd17f">115</span> / <span style="color:#ff6b6b">198</span></span>
+<span><b>KHỐI NGOẠI TUẦN</b> <span style="color:#ff6b6b">-2.240 tỷ</span></span>
+<span><b>XU HƯỚNG</b> <span style="color:#f0b24a">Điều chỉnh</span></span>
+<span style="margin-left:auto;opacity:.7">Phiên 11/12/2026</span>
+</div>
+</div>
+<div style="background:var(--paper);border-bottom:3px solid var(--brand)">
+<div class="wrap mast" style="display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding-top:16px;padding-bottom:10px;flex-wrap:wrap">
+<div><div class="serif" style="font-size:34px;font-weight:700;letter-spacing:-.5px;line-height:1">IDB<span style="color:var(--brand)">·</span>HOSE</div>
+<div style="font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:4px">Cổ phiếu dẫn dắt · Sàn HOSE</div></div>
+<div style="font-size:12.5px;color:var(--muted);text-align:right">Thứ Sáu, 11/12/2026<br>Cập nhật sau phiên</div>
+</div>
+<nav class="wrap topnav" style="display:flex;gap:2px 20px;flex-wrap:wrap;font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding-bottom:9px">
+<a href="#thi-truong" style="color:var(--ink);text-decoration:none">Thị trường</a>
+<a href="#dan-dat" style="color:var(--ink);text-decoration:none">Dẫn dắt</a>
+<a href="#co-hoi" style="color:var(--ink);text-decoration:none">Cơ hội</a>
+<a href="#sos" style="color:var(--ink);text-decoration:none">SOS</a>
+<a href="#tin-tuc" style="color:var(--ink);text-decoration:none">Tin tức</a>
+<a href="#noi-bo" style="color:var(--ink);text-decoration:none">Nội bộ</a>
+<a href="#phuong-phap" style="color:var(--ink);text-decoration:none">Phương pháp</a>
+</nav>
+</div>
+<div class="qday" id="cau-noi">
+<div class="wrap"><p class="qvi" id="qvi">“Thời gian nắm giữ yêu thích của chúng tôi là mãi mãi.”</p><p class="qsrc" id="qsrc">Warren Buffett · Thư gửi cổ đông Berkshire Hathaway, 1988</p></div>
+</div>
+</header>
+<script>
+(function(){var Q=[["Hãy sợ hãi khi người khác tham lam, và tham lam khi người khác sợ hãi.", "Thư gửi cổ đông Berkshire Hathaway, 1986"], ["Giá là cái bạn trả. Giá trị là cái bạn nhận được.", "Thư gửi cổ đông Berkshire Hathaway, 2008"], ["Mua doanh nghiệp tuyệt vời với giá hợp lý tốt hơn nhiều so với doanh nghiệp bình thường với giá tuyệt vời.", "Thư gửi cổ đông Berkshire Hathaway, 1989"], ["Chỉ khi thủy triều rút, bạn mới biết ai đang bơi mà không mặc gì.", "Thư gửi cổ đông Berkshire Hathaway, 2001"], ["Thời gian nắm giữ yêu thích của chúng tôi là mãi mãi.", "Thư gửi cổ đông Berkshire Hathaway, 1988"]];
+try{var d=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Ho_Chi_Minh'}).format(new Date());
+var n=Math.floor(Date.parse(d+'T00:00:00Z')/864e5),q=Q[n%Q.length];
+document.getElementById('qvi').textContent='\u201c'+q[0]+'\u201d';
+document.getElementById('qsrc').textContent='Warren Buffett \u00b7 '+q[1];}catch(e){}})();
+</script>
+
+<style>
+main{padding:22px 0 40px}
+.lead{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(280px,1fr);gap:18px}
+@media (max-width:820px){.lead{grid-template-columns:1fr}}
+.panel{background:var(--paper);border:1px solid var(--rule);border-radius:4px}
+.kicker{font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--brand)}
+.h1{margin:6px 0 10px;font-size:clamp(26px,4.2vw,40px);line-height:1.12;font-weight:700;letter-spacing:-.3px}
+.deck{margin:0;font-size:16px;color:var(--ink2);max-width:680px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--rule);margin-top:18px}
+@media (max-width:560px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{padding:12px 14px 2px;border-right:1px solid var(--rule2)}
+.stat:last-child{border-right:0}
+.stat b{display:block;font-size:26px;line-height:1.1;font-family:Georgia,serif}
+.stat span{font-size:12px;color:var(--muted)}
+.up{color:var(--up)}.dn{color:var(--dn)}.wn{color:var(--warn)}
+.pulse h3{margin:0;padding:10px 14px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;background:var(--navy);color:var(--paper)}
+.gauge{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:14px 14px 4px}
+.gauge div{font-size:11px;text-align:center;padding:6px 2px;border-radius:3px;background:var(--chip);color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.gauge .act{background:var(--warn);color:#fff}
+.pl{display:flex;justify-content:space-between;gap:10px;padding:8px 14px;border-top:1px solid var(--rule2);font-size:13.5px}
+.pl span{color:var(--muted)}.pl b{font-variant-numeric:tabular-nums;text-align:right}
+</style>
+<main class="wrap">
+<section id="thi-truong" class="lead">
+<div class="panel" style="padding:20px 22px 0">
+<div class="kicker">Nhận định phiên 11/12</div>
+<h1 class="h1 serif">VN-Index điều chỉnh. ORS và FRT đạt bộ lọc kèm nến xác nhận.</h1>
+<p class="deck">Riêng VIC đóng góp +239 điểm trong ba tuần, trong khi 198 mã giảm điểm phiên cuối tuần và khối ngoại bán ròng 2.240 tỷ. Trong bối cảnh đó, 5 cổ phiếu VN100 vẫn giữ được xu hướng tăng và vượt qua đủ sáu điều kiện lọc.</p>
+<div class="stats">
+<div class="stat"><b>100</b><span>Mã VN100 được quét</span></div>
+<div class="stat"><b>5</b><span>Đạt đủ bộ lọc</span></div>
+<div class="stat"><b class="up">2</b><span>Có nến vào lệnh</span></div>
+<div class="stat"><b>5</b><span>Mã có SOS trong tuần</span></div>
+</div>
+</div>
+<aside class="panel pulse">
+<h3>Market Pulse</h3>
+<div class="gauge"><div>Xu hướng tăng</div><div>Chịu áp lực</div><div class="act">Điều chỉnh</div></div>
+<div class="pl"><span>VN-Index</span><b>1.672,03</b></div>
+<div class="pl"><span>Cách đỉnh 52 tuần</span><b class="dn">-13,5%</b></div>
+<div class="pl"><span>MA10 / 30 / 40 tuần</span><b>1.709 / 1.771 / 1.774</b></div>
+<div class="pl"><span>MA40 tuần</span><b class="dn">Đi xuống</b></div>
+<div class="pl"><span>Độ rộng tuần (tăng/giảm)</span><b>691 / 897</b></div>
+<div class="pl"><span>Khối ngoại 12 tháng</span><b class="dn">-131 nghìn tỷ</b></div>
+<div class="pl" style="background:var(--chip)"><span>Hành động gợi ý</span><b class="wn">Giữ tiền, thăm dò nhỏ</b></div>
+</aside>
+</section>
+
+<style>
+.sec{margin-top:26px;scroll-margin-top:10px}
+.sh{display:flex;align-items:baseline;justify-content:space-between;gap:10px;border-bottom:2px solid var(--ink);padding-bottom:6px;margin-bottom:12px;flex-wrap:wrap}
+.sh h2{margin:0;font-size:22px;font-family:Georgia,serif;letter-spacing:-.2px}
+.sh p{margin:0;font-size:12.5px;color:var(--muted)}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--paper);border:1px solid var(--rule);border-radius:4px}
+table{border-collapse:collapse;width:100%;font-size:13.5px;font-variant-numeric:tabular-nums}
+th,td{padding:8px 10px;border-bottom:1px solid var(--rule2);text-align:right;white-space:nowrap;vertical-align:middle}
+th{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:700;background:var(--chip)}
+tr:last-child td{border-bottom:0}
+td.l,th.l{text-align:left}
+td.tk{text-align:left;font-weight:800;color:var(--link)}
+td.rk{text-align:center;color:var(--muted);font-weight:700;width:34px}
+tr.hl td{background:var(--hl)}
+.rsb{min-width:110px}
+.rsb b{display:inline-block;width:24px;text-align:right}
+.bar{display:inline-block;width:64px;height:6px;background:var(--rule2);border-radius:3px;margin-left:8px;vertical-align:middle;overflow:hidden}
+.bar span{display:block;height:100%;background:var(--link)}
+.dots i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--rule);margin-right:2px}
+.dots i.on{background:var(--up)}
+.dots+small{margin-left:6px;color:var(--muted)}
+.st{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:3px;background:var(--chip);color:var(--muted)}
+.st.buy{background:var(--up);color:#fff}
+.st.wait{background:transparent;border:1px solid var(--up);color:var(--up)}
+.st.out{color:var(--dn)}
+</style>
+<section class="sec" id="dan-dat">
+<div class="sh"><h2>Bảng xếp hạng dẫn dắt VN100</h2><p>15 mã mạnh nhất theo Trend Template và RS</p></div>
+<div class="tw"><table>
+<tr><th class="rk">#</th><th class="l">Mã</th><th>Giá</th><th>% ngày</th><th>% tuần</th><th class="l">RS</th><th class="l">Trend</th><th>Từ đỉnh</th><th>P/E</th><th class="l">Pha Wyckoff</th><th class="l">Trạng thái</th></tr>
+<tr class=""><td class="rk">1</td><td class="tk">MSB</td><td>15,75</td><td><span class="up">+0,3%</span></td><td><span class="up">+6,0%</span></td><td class="rsb"><b>91</b><span class="bar"><span style="width:91%"></span></span></td><td><span class="dots" title="8/8"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><small>8/8</small></td><td>-0,6%</td><td>11,8</td><td class="l">Pha D/E (vượt nền)</td><td class="l"><span class="st out">Loại lớp 2: tăng không cầu</span></td></tr>
+<tr class=""><td class="rk">2</td><td class="tk">VPL</td><td>101,00</td><td><span class="dn">-2,0%</span></td><td><span class="up">+8,2%</span></td><td class="rsb"><b>88</b><span class="bar"><span style="width:88%"></span></span></td><td><span class="dots" title="8/8"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><small>8/8</small></td><td>-7,1%</td><td>51,7</td><td class="l">Pha D/E (vượt nền)</td><td class="l"><span class="st out">Loại: P/E 51,7</span></td></tr>
+<tr class=""><td class="rk">3</td><td class="tk">VIC</td><td>247,50</td><td><span class="">0,0%</span></td><td><span class="up">+4,9%</span></td><td class="rsb"><b>84</b><span class="bar"><span style="width:84%"></span></span></td><td><span class="dots" title="8/8"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><small>8/8</small></td><td>-6,6%</td><td>44,7</td><td class="l">Markup xa (loại)</td><td class="l"><span class="st out">Loại: tăng nóng, P/E cao</span></td></tr>
+<tr class=""><td class="rk">4</td><td class="tk">VPI</td><td>61,80</td><td><span class="up">+3,5%</span></td><td><span class="dn">-0,7%</span></td><td class="rsb"><b>76</b><span class="bar"><span style="width:76%"></span></span></td><td><span class="dots" title="8/8"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><small>8/8</small></td><td>-4,6%</td><td>78,3</td><td class="l">Pha D (LPS gần kháng cự)</td><td class="l"><span class="st out">Loại: P/E 78,3</span></td></tr>
+<tr class="hl"><td class="rk">5</td><td class="tk">FRT</td><td>154,20</td><td><span class="">0,0%</span></td><td><span class="dn">-4,2%</span></td><td class="rsb"><b>81</b><span class="bar"><span style="width:81%"></span></span></td><td><span class="dots" title="6/8"><i class="on"></i><i></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><small>6/8</small></td><td>-10,5%</td><td>20,3</td><td class="l">Pha D (LPS gần kháng cự)</td><td class="l"><span class="st buy">Qua 2 lớp</span></td></tr>
+<tr class="hl"><td class="rk">6</td><td class="tk">ORS</td><td>14,30</td><td><span class="up">+1,1%</span></td><td><span class="up">+5,2%</span></td><td class="rsb"><b>81</b><span class="bar"><span style="width:81%"></span></span></td><td><span class="dots" title="6/8"><i class="on"></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i></span><small>6/8</small></td><td>-11,6%</td><td>25,7</td><td class="l">Qua pha C</td><td class="l"><span class="st buy">Qua 2 lớp, chờ test</span></td></tr>
+<tr class=""><td class="rk">7</td><td class="tk">VJC</td><td>133,00</td><td><span class="up">+0,2%</span></td><td><span class="up">+0,4%</span></td><td class="rsb"><b>63</b><span class="bar"><span style="width:63%"></span></span></td><td><span class="dots" title="5/8"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i class="on"></i><i></i></span><small>5/8</small></td><td>-19,9%</td><td>46,4</td><td class="l">Pha D (LPS gần kháng cự)</td><td class="l"><span class="st out">Loại: P/E 46,4</span></td></tr>
+<tr class=""><td class="rk">8</td><td class="tk">STB</td><td>69,80</td><td><span class="dn">-1,3%</span></td><td><span class="dn">-0,1%</span></td><td class="rsb"><b>56</b><span class="bar"><span style="width:56%"></span></span></td><td><span class="dots" title="5/8"><i></i><i class="on"></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><small>5/8</small></td><td>-10,5%</td><td>–</td><td class="l">Pha B/C</td><td class="l"><span class="st watch">Chưa qua pha C</span></td></tr>
+<tr class=""><td class="rk">9</td><td class="tk">NAB</td><td>12,10</td><td><span class="dn">-2,0%</span></td><td><span class="dn">-0,4%</span></td><td class="rsb"><b>52</b><span class="bar"><span style="width:52%"></span></span></td><td><span class="dots" title="5/8"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i class="on"></i><i></i></span><small>5/8</small></td><td>-8,5%</td><td>5,3</td><td class="l">Pha D (LPS gần kháng cự)</td><td class="l"><span class="st out">Loại lớp 2: về đáy nền</span></td></tr>
+<tr class=""><td class="rk">10</td><td class="tk">HDB</td><td>20,80</td><td><span class="up">+0,7%</span></td><td><span class="dn">-2,1%</span></td><td class="rsb"><b>61</b><span class="bar"><span style="width:61%"></span></span></td><td><span class="dots" title="4/8"><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i class="on"></i><i></i></span><small>4/8</small></td><td>-11,9%</td><td>–</td><td class="l">Pha B/C</td><td class="l"><span class="st watch">Chưa qua pha C</span></td></tr>
+<tr class=""><td class="rk">11</td><td class="tk">NT2</td><td>22,75</td><td><span class="dn">-0,7%</span></td><td><span class="dn">-1,1%</span></td><td class="rsb"><b>61</b><span class="bar"><span style="width:61%"></span></span></td><td><span class="dots" title="4/8"><i class="on"></i><i></i><i></i><i class="on"></i><i class="on"></i><i></i><i class="on"></i><i></i></span><small>4/8</small></td><td>-18,9%</td><td>4,5</td><td class="l">Pha D (LPS gần kháng cự)</td><td class="l"><span class="st out">Loại lớp 2: chưa test cung</span></td></tr>
+<tr class=""><td class="rk">12</td><td class="tk">HCM</td><td>22,45</td><td><span class="dn">-0,7%</span></td><td><span class="dn">-0,2%</span></td><td class="rsb"><b>52</b><span class="bar"><span style="width:52%"></span></span></td><td><span class="dots" title="4/8"><i></i><i class="on"></i><i class="on"></i><i></i><i></i><i class="on"></i><i class="on"></i><i></i></span><small>4/8</small></td><td>-17,4%</td><td>–</td><td class="l">Downtrend</td><td class="l"><span class="st watch">Theo dõi</span></td></tr>
+<tr class=""><td class="rk">13</td><td class="tk">GMD</td><td>48,00</td><td><span class="dn">-2,0%</span></td><td><span class="up">+1,1%</span></td><td class="rsb"><b>46</b><span class="bar"><span style="width:46%"></span></span></td><td><span class="dots" title="4/8"><i></i><i class="on"></i><i></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i></i></span><small>4/8</small></td><td>-15,5%</td><td>–</td><td class="l">Downtrend</td><td class="l"><span class="st watch">Theo dõi</span></td></tr>
+<tr class=""><td class="rk">14</td><td class="tk">SBT</td><td>21,65</td><td><span class="">0,0%</span></td><td><span class="up">+0,7%</span></td><td class="rsb"><b>62</b><span class="bar"><span style="width:62%"></span></span></td><td><span class="dots" title="3/8"><i></i><i class="on"></i><i></i><i></i><i class="on"></i><i></i><i class="on"></i><i></i></span><small>3/8</small></td><td>-10,4%</td><td>–</td><td class="l">Pha A/B</td><td class="l"><span class="st watch">Theo dõi</span></td></tr>
+<tr class=""><td class="rk">15</td><td class="tk">SAB</td><td>43,90</td><td><span class="">0,0%</span></td><td><span class="dn">-0,2%</span></td><td class="rsb"><b>60</b><span class="bar"><span style="width:60%"></span></span></td><td><span class="dots" title="3/8"><i></i><i class="on"></i><i></i><i></i><i class="on"></i><i></i><i class="on"></i><i></i></span><small>3/8</small></td><td>-17,8%</td><td>–</td><td class="l">Downtrend</td><td class="l"><span class="st watch">Theo dõi</span></td></tr>
+</table></div>
+</section>
+
+<style>
+.picks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:16px}
+@media (max-width:400px){.picks{grid-template-columns:1fr}}
+.pick{background:var(--paper);border:1px solid var(--rule);border-top:4px solid var(--up);border-radius:4px;padding:16px 18px}
+.ph{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.ph h3{margin:0;font-size:28px;font-family:Georgia,serif;line-height:1}
+.ph small{display:block;margin-top:4px;font-size:12.5px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px}
+.chip{font-size:12px;padding:3px 8px;border-radius:3px;background:var(--chip);font-weight:700}
+.chip em{font-style:normal;font-weight:400;color:var(--muted);margin-right:4px}
+.ladder{position:relative;height:74px;margin:14px 6px 6px}
+.rail{position:absolute;left:0;right:0;top:34px;height:4px;background:var(--rule);border-radius:2px}
+.zone{position:absolute;top:30px;height:12px;background:var(--up);opacity:.25;border-radius:2px}
+.mk{position:absolute;top:28px;width:2px;height:16px;margin-left:-1px}
+.mk span{position:absolute;left:50%;transform:translateX(-50%);font-size:11px;line-height:1.25;text-align:center;white-space:nowrap;color:var(--muted)}
+.mk b{color:var(--ink)}
+.mk.stop{background:var(--dn)}.mk.stop span{top:22px}
+.mk.now{background:var(--ink);width:3px}.mk.now span{bottom:22px}
+.mk.res{background:var(--warn)}.mk.res span{top:22px}
+.plan{font-size:13.5px;margin:6px 0 0;padding:10px 12px;background:var(--hl);border-left:3px solid var(--up)}
+.pick p.note{font-size:13.5px;color:var(--ink2);margin:10px 0 0}
+</style>
+<section class="sec" id="co-hoi">
+<div class="sh"><h2>Cơ hội: qua cả hai lớp lọc</h2><p>Lớp 1: SEPA và bộ lọc F1–F6 · Lớp 2: đọc VSA–Wyckoff từng phiên, có kiểm định chéo</p></div>
+<div class="picks">
+<article class="pick">
+<div class="ph"><div><h3>ORS</h3><small>Chứng khoán Tiên Phong · Qua pha C, bước vào pha D</small></div><span class="st buy">Tin cậy: thấp–TB</span></div>
+<div class="chips"><span class="chip"><em>RS</em>81</span><span class="chip"><em>RS3M</em>86</span><span class="chip"><em>Trend</em>6/8</span><span class="chip"><em>P/E</em>25,7</span><span class="chip"><em>P/B</em>1,1</span><span class="chip"><em>ROE</em>5,9%</span></div>
+<div class="ladder"><div class="rail"></div><div class="zone" style="left:29.9%;width:9.0%"></div><div class="mk stop" style="left:5.9%"><span>Cắt lỗ<br><b>13,1</b></span></div><div class="mk now" style="left:41.9%"><span>Giá<br><b>14,30</b></span></div><div class="mk res" style="left:92.8%"><span>Kháng cự<br><b>16,0</b></span></div></div>
+<div class="plan"><b>Kịch bản tham khảo:</b> chỉ mua khi có phiên lùi về 13,9–14,2 với vol dưới trung bình và spread hẹp (test cung thành công). Mốc vô hiệu dưới 13,1, đáy nến 9/12. Mục tiêu đầu 15,15 (đỉnh 60 phiên), sau đó 16,0. Kịch bản thay thế: đóng dưới 13,9 với vol lớn thì nhịp 9/12 thất bại, đứng ngoài.</div>
+<p class="note">Nến 9/12 spread rộng 2,7 lần, đóng ở đỉnh, vol 4,1 lần: cầu chủ động rõ. Nhưng phiên 11/12 vol 3,7 lần chỉ đóng giữa thân (14,30, đỉnh 14,60): nỗ lực lớn, kết quả nhỏ, có cung chặn trên 14,5. Vì vậy chưa mua đuổi. ROE 5,9% nên hợp giao dịch theo nhịp.</p>
+</article>
+<article class="pick">
+<div class="ph"><div><h3>FRT</h3><small>FPT Retail · Pha D, LPS gần kháng cự</small></div><span class="st buy">Tin cậy: trung bình</span></div>
+<div class="chips"><span class="chip"><em>RS</em>81</span><span class="chip"><em>RS3M</em>90</span><span class="chip"><em>Trend</em>6/8</span><span class="chip"><em>P/E</em>20,3</span><span class="chip"><em>P/B</em>5,3</span><span class="chip"><em>ROE</em>33%</span></div>
+<div class="ladder"><div class="rail"></div><div class="zone" style="left:43.8%;width:11.2%"></div><div class="mk stop" style="left:10.3%"><span>Cắt lỗ<br><b>147,0</b></span></div><div class="mk now" style="left:43.8%"><span>Giá<br><b>154,20</b></span></div><div class="mk res" style="left:88.6%"><span>Kháng cự<br><b>163,8</b></span></div></div>
+<div class="plan"><b>Kịch bản tham khảo:</b> mua khi vượt 156,6 với vol ≥ 1,5 lần trung bình và đóng nửa trên thân nến. Mốc vô hiệu dưới 147 (đáy 9/12), rủi ro khoảng 6%. Mục tiêu đầu 163,8. Kịch bản thay thế: thủng 147 với vol lớn thì nhịp 4/12 là bẫy tăng giá, đứng ngoài.</div>
+<p class="note">Phiên 4/12 tăng trần, vol 3,0 lần, đóng ở đỉnh. Hai phiên 7–8/12 đóng thấp với vol 1,3–1,4 lần cho thấy cung chốt lời. Sau đó 9/12 và 11/12 đều bị đạp sâu (147; 149,9) nhưng đóng ở 3/4 trên thân, vol 2,6 lần ở phiên 11/12: cung đang được hấp thụ. Phiên 10/12 vol 0,4 lần là test không cung.</p>
+</article>
+</div>
+
+<div class="sh" style="margin-top:22px;border-bottom-width:1px"><h2 style="font-size:17px">Mạnh nhưng bị loại</h2></div>
+<div class="tw"><table>
+<tr><th class="l">Mã</th><th>Trend</th><th class="l">Lớp loại</th><th class="l">Lý do</th></tr>
+<tr><td class="tk">MSB</td><td>–</td><td class="l">Lớp 2</td><td class="l">Đạt lọc SEPA. Lên đỉnh mới 15,80 nhưng vol chỉ 0,3–0,4 lần trung bình: tăng không có cầu. Đang phát hành quyền mua. Xét lại nếu có phiên vượt 15,8 với vol ≥ 1,5 lần, hoặc test 15,2 vol thấp.</td></tr>
+<tr><td class="tk">NAB</td><td>–</td><td class="l">Lớp 2</td><td class="l">Đạt lọc SEPA. Trượt dần xuống đáy 60 phiên 12,10, dưới MA20, phiên 11/12 đóng sát đáy. Chưa có test hay Spring xác nhận. Xét lại nếu giữ 12,1 và có phiên đóng trên 12,6 với vol tăng.</td></tr>
+<tr><td class="tk">NT2</td><td>–</td><td class="l">Lớp 2</td><td class="l">Đạt lọc SEPA. Ba phiên liền đóng ở đáy thân nến, dưới MA20 (23,45). Vùng cầu 22,15 (phiên 4/12) chưa được test. Xét lại nếu giữ 22,15 với vol thấp rồi đóng lại trên 23,5.</td></tr>
+<tr><td class="tk">VIC</td><td>8/8</td><td class="l">Lớp 1</td><td class="l">Tăng 108% từ đáy 52 tuần, P/E 44,7, P/B 9,9. Markup muộn, rủi ro phân phối.</td></tr>
+<tr><td class="tk">VPL</td><td>8/8</td><td class="l">Lớp 1</td><td class="l">P/E 51,7 với ROE 8,5%. Có SOS 10/12 nhưng định giá quá cao.</td></tr>
+<tr><td class="tk">VPI</td><td>8/8</td><td class="l">Lớp 1</td><td class="l">P/E 78,3, P/B 4,4 với ROE 5,8%.</td></tr>
+<tr><td class="tk">VJC</td><td>5/8</td><td class="l">Lớp 1</td><td class="l">P/E 46,4.</td></tr>
+<tr><td class="tk">STB · HDB</td><td>5/8 · 4/8</td><td class="l">Lớp 1</td><td class="l">Chưa qua pha C, giá dưới MA30 tuần.</td></tr>
+</table></div>
+</section>
+
+<style>
+.feature{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:0;background:var(--paper);border:1px solid var(--rule);border-radius:4px;overflow:hidden;margin-bottom:14px}
+@media (max-width:760px){.feature{grid-template-columns:1fr}}
+.feature .fl{background:var(--navy);color:var(--paper);padding:18px 20px}
+.feature .fl b{display:block;font-family:Georgia,serif;font-size:44px;line-height:1}
+.feature .fl span{font-size:12.5px;opacity:.8}
+.feature .fr{padding:16px 20px}
+.feature h3{margin:0 0 6px;font-family:Georgia,serif;font-size:20px}
+.feature p{margin:0;font-size:14px;color:var(--ink2)}
+</style>
+<section class="sec" id="sos">
+<div class="sh"><h2>Tín hiệu SOS tuần 7–11/12</h2><p>Tăng mạnh, đóng gần đỉnh, vol ≥ 1,5 lần, vượt đỉnh 20 phiên</p></div>
+<div class="feature">
+<div class="fl"><div class="kicker" style="color:#ffb3b9">Tiêu điểm tuần</div><b style="margin-top:8px">PC1</b><span>4 phiên SOS · RS 80 · P/E 7,7</span>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px;font-size:12.5px"><div><span style="opacity:.7">Cổ đông lớn mua</span><br><b style="font-size:18px;font-family:inherit">2,31 triệu cp</b></div><div><span style="opacity:.7">Sở hữu nhóm CII</span><br><b style="font-size:18px;font-family:inherit">15,02%</b></div></div></div>
+<div class="fr"><h3>Bốn phiên SOS trùng thời điểm cổ đông lớn gom hàng</h3>
+<p>SOS vào các phiên 7, 8, 9 và 11/12, vol gấp 1,5–3 lần trung bình, sau đợt giảm 48% từ đỉnh. Cùng tuần, nhóm CII mua thêm 969.100 cổ phiếu (7/12, giá 17,0) và 1.343.000 cổ phiếu (9/12, giá 17,3). Phiên 11/12 vol 3,2 lần, vượt đỉnh 60 phiên lên 18,10 và đóng 18,0 gần đỉnh: cầu vẫn chủ động. Lớp 2 xác nhận cầu mạnh, nhưng PC1 chưa đạt Trend Template (2/8) nên chưa vào mục Cơ hội. Chờ nhịp lùi về 17,0–17,5 với vol thấp. Kháng cự 20,3.</p></div>
+</div>
+<div class="tw"><table>
+<tr><th class="l">Mã</th><th class="l">Phiên SOS</th><th>RS</th><th class="l">Pha</th><th class="l">Nhận định</th></tr>
+<tr class="hl"><td class="tk">PC1</td><td class="l">7, 8, 9, 11/12</td><td>80</td><td class="l">B/C → D</td><td class="l">Đáng theo dõi nhất, có cổ đông lớn mua cùng tuần.</td></tr>
+<tr><td class="tk">VPL</td><td class="l">10/12</td><td>88</td><td class="l">D/E</td><td class="l">Bị loại vì P/E 51,7.</td></tr>
+<tr><td class="tk">CMG</td><td class="l">10, 11/12</td><td>65</td><td class="l">Downtrend</td><td class="l">Phản ứng pha A, còn cách đỉnh -47%.</td></tr>
+<tr><td class="tk">DGC</td><td class="l">10/12</td><td>51</td><td class="l">Downtrend</td><td class="l">Cách đỉnh -55%, RS yếu.</td></tr>
+<tr><td class="tk">MCH</td><td class="l">7/12</td><td>24</td><td class="l">Downtrend</td><td class="l">SOS thất bại, giảm 4 phiên liền sau đó.</td></tr>
+</table></div>
+</section>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px}
+@media (max-width:900px){.two{grid-template-columns:1fr}}
+.news{background:var(--paper);border:1px solid var(--rule);border-radius:4px}
+.ni{display:grid;grid-template-columns:62px 1fr;gap:12px;padding:12px 14px;border-bottom:1px solid var(--rule2)}
+.ni:last-child{border-bottom:0}
+.ni time{font-size:12px;color:var(--muted);font-weight:700;padding-top:2px}
+.ni h4{margin:0;font-size:14.5px;line-height:1.35}
+.ni h4 .tg{display:inline-block;font-size:11px;font-weight:800;color:var(--link);margin-right:6px;letter-spacing:.03em}
+.ni p{margin:3px 0 0;font-size:13px;color:var(--muted)}
+.ins td{white-space:normal}
+</style>
+<div class="two">
+<section class="sec" id="tin-tuc">
+<div class="sh"><h2>Tin doanh nghiệp</h2><p>Danh sách theo dõi</p></div>
+<div class="news">
+<div class="ni"><time>10/12</time><div><h4><span class="tg">PC1</span>Báo cáo giao dịch cổ phiếu, thay đổi đăng ký niêm yết</h4><p>Giá đóng cửa 17,5 (+1,2%), RS 72.</p></div></div>
+<div class="ni"><time>09/12</time><div><h4><span class="tg">NAB</span>Công bố kết quả chào bán cổ phiếu riêng lẻ năm 2026</h4><p>Cần theo dõi áp lực bán khi cổ phiếu mới hết hạn chế chuyển nhượng.</p></div></div>
+<div class="ni"><time>09/12</time><div><h4><span class="tg">PC1</span>Cổ đông lớn CII báo cáo thay đổi sở hữu</h4><p>Lần báo cáo thứ hai trong tuần, sau phiên 7/12.</p></div></div>
+<div class="ni"><time>08/12</time><div><h4><span class="tg">ORS</span>Chứng khoán Tiên Phong đầu tư 299,3 tỷ vào Nafoods</h4><p>Khoản đầu tư lớn so với lợi nhuận năm, ảnh hưởng tới kết quả tự doanh.</p></div></div>
+<div class="ni"><time>05/12</time><div><h4><span class="tg">PC1</span>Nhóm CII nâng sở hữu lên 15,02%</h4><p>Cổ đông chiến lược gom thêm đúng giai đoạn giá tạo nền.</p></div></div>
+<div class="ni"><time>03/12</time><div><h4><span class="tg">MSB</span>Chốt quyền mua cổ phiếu phát hành thêm</h4><p>Kèm bản cáo bạch chào bán ra công chúng (27/11) và chào bán trái phiếu (30/11).</p></div></div>
+<div class="ni"><time>26/11</time><div><h4><span class="tg">ORS</span>Được chấp thuận lưu ký và thanh toán giao dịch tín chỉ carbon</h4><p>Mở thêm mảng kinh doanh khi thị trường carbon trong nước hình thành.</p></div></div>
+<div class="ni"><time>29/10</time><div><h4><span class="tg">FRT</span>Doanh thu 9 tháng đạt 48.273 tỷ, tăng 33%</h4><p>Lợi nhuận bán niên sau soát xét tăng 123%.</p></div></div>
+<div class="ni"><time>21/10</time><div><h4><span class="tg">NT2</span>Chốt quyền trả cổ tức năm 2025 bằng tiền</h4><p>Lợi suất cổ tức khoảng 4,3%.</p></div></div>
+</div>
+</section>
+<section class="sec" id="noi-bo">
+<div class="sh"><h2>Giao dịch nội bộ</h2><p>Giá: nghìn đồng</p></div>
+<div class="tw ins"><table>
+<tr><th class="l">Ngày</th><th class="l">Mã</th><th class="l">Chiều</th><th>KL</th><th>Giá</th></tr>
+<tr class="hl"><td class="l">09/12</td><td class="tk">PC1</td><td class="l up"><b>Mua</b></td><td>1.343.000</td><td>17,3</td></tr>
+<tr class="hl"><td class="l">07/12</td><td class="tk">PC1</td><td class="l up"><b>Mua</b></td><td>969.100</td><td>17,0</td></tr>
+<tr><td class="l">04/11</td><td class="tk">MSB</td><td class="l dn"><b>Bán</b></td><td>75.089</td><td>15,2</td></tr>
+<tr><td class="l">26/10</td><td class="tk">VIC</td><td class="l dn"><b>Bán</b></td><td>2.842.980</td><td>237,0</td></tr>
+<tr><td class="l">23/10</td><td class="tk">VIC</td><td class="l">Mua / Bán</td><td>+4,43tr / -1,29tr</td><td>236,5</td></tr>
+<tr><td class="l">28/09</td><td class="tk">FRT</td><td class="l">Mua / Bán</td><td>+55.000 / -250.000</td><td>140,0</td></tr>
+<tr><td class="l">18/06</td><td class="tk">NAB</td><td class="l up"><b>Mua</b></td><td>4.621.930</td><td>12,4</td></tr>
+</table></div>
+<p style="font-size:12.5px;color:var(--muted);margin:8px 2px 0">PC1: nhóm CII mua cùng tuần có 4 phiên SOS. VIC: người liên quan bán ở vùng giá cao.</p>
+</section>
+</div>
+
+
+<style>
+.rules{display:grid;grid-template-columns:repeat(5,1fr);background:var(--paper);border:1px solid var(--rule);border-radius:4px}
+@media (max-width:900px){.rules{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:480px){.rules{grid-template-columns:1fr}}
+.rule{padding:14px 16px;border-right:1px solid var(--rule2);border-bottom:1px solid var(--rule2)}
+.rule b{font-family:Georgia,serif;font-size:24px;color:var(--brand)}
+.rule h4{margin:4px 0 3px;font-size:14px}
+.rule p{margin:0;font-size:12.5px;color:var(--muted)}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.mcard{background:var(--paper);border:1px solid var(--rule);border-radius:4px;padding:14px 16px}
+.mcard h3{margin:0 0 8px;font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+.mcard ul{margin:0;padding:0;list-style:none}
+.mcard li{font-size:13.5px;padding:4px 0;border-bottom:1px dotted var(--rule)}
+.mcard li:last-child{border-bottom:0}
+.mcard li b{display:inline-block;min-width:28px;color:var(--brand)}
+td.g{letter-spacing:2px;color:var(--up);text-align:left}
+details summary{cursor:pointer;font-weight:700;font-size:14px}
+</style>
+<section class="sec">
+<div class="sh"><h2>5 nguyên tắc kỷ luật</h2></div>
+<div class="rules">
+<div class="rule"><b>01</b><h4>Thị trường trước</h4><p>VN-Index dưới MA40 tuần thì giảm tỷ trọng, giải ngân nhỏ.</p></div>
+<div class="rule"><b>02</b><h4>Cắt lỗ 7–8%</h4><p>Lỗ nhỏ là chi phí. Lỗ lớn là mất kỷ luật.</p></div>
+<div class="rule"><b>03</b><h4>Mua nến xác nhận</h4><p>SOS, LPS hoặc test cung thấp. Không mua đuổi.</p></div>
+<div class="rule"><b>04</b><h4>Tránh hàng nóng</h4><p>Tăng hơn 50% trong 3 tháng hoặc định giá quá cao thì đứng ngoài.</p></div>
+<div class="rule"><b>05</b><h4>Ghi nhật ký lệnh</h4><p>Lý do vào, điểm cắt lỗ, kết quả.</p></div>
+</div>
+</section>
+
+<section class="sec" id="phuong-phap">
+<div class="sh"><h2>Phương pháp</h2><p>SEPA (Mark Minervini) kết hợp Wyckoff/VSA, điều chỉnh cho HOSE</p></div>
+<div class="mgrid">
+<div class="mcard"><h3>Bộ lọc F1–F6</h3><ul>
+<li><b>F1</b>Có downtrend trước: giảm ≥ 20% vào đáy 52 tuần.</li>
+<li><b>F2</b>Qua pha C: đáy ≥ 6 tuần, giá trên giữa nền và MA30 tuần, MA10 &gt; MA30, MA30 ngừng giảm.</li>
+<li><b>F3</b>Dẫn dắt: RS ≥ 70 hoặc RS3M ≥ 80, Trend ≥ 4/8.</li>
+<li><b>F4</b>Chưa tăng nóng: ≤ 50% từ đáy 13 tuần, ≤ 100% từ đáy 52 tuần.</li>
+<li><b>F5</b>Không phân phối: cách đỉnh ≤ 15% mà có ≥ 2 nến cung hoặc upthrust trong 20 phiên thì loại.</li>
+<li><b>F6</b>Định giá: P/E ≤ 30, loại P/B &gt; 4 đi kèm ROE &lt; 20%.</li></ul></div>
+<div class="mcard"><h3>Trend Template C1–C8</h3><ul>
+<li><b>C1</b>Giá &gt; MA150 và MA200</li><li><b>C2</b>MA150 &gt; MA200</li><li><b>C3</b>MA200 đi lên ≥ 1 tháng</li>
+<li><b>C4</b>MA50 &gt; MA150 và MA200</li><li><b>C5</b>Giá &gt; MA50</li><li><b>C6</b>Cách đáy 52 tuần ≥ 30%</li>
+<li><b>C7</b>Cách đỉnh 52 tuần ≤ 25%</li><li><b>C8</b>RS Rating ≥ 70</li></ul></div>
+<div class="mcard"><h3>Nến vào lệnh</h3><ul>
+<li><b>SOS</b> Tăng, biên độ ≥ 1,2×, đóng 1/3 trên, vol ≥ 1,5× TB20, đóng cao nhất 20 phiên.</li>
+<li><b>CM</b> Cầu mạnh: như SOS nhưng chưa vượt đỉnh 20 phiên.</li>
+<li><b>T/NS</b> Test/No Supply: nến hẹp, vol ≤ 0,7× TB20, đóng trên MA20.</li>
+<li style="color:var(--muted);font-size:12.5px">MA50/150/200 ngày quy đổi sang MA10/30/40 tuần. RS thang 1–99. Dữ liệu: TCBS.</li></ul></div>
+</div>
+<div class="mcard" style="margin-top:16px"><details><summary>Bảng Trend Template đầy đủ 100 mã VN100</summary>
+<div class="tw" style="border:0;margin-top:10px"><table>
+<tr><th class="l">Mã</th><th>Điểm</th><th>Giá</th><th>RS</th><th>Từ đỉnh</th><th>Từ đáy</th><th class="l">C1→C8</th></tr>
+<tr><td class=tk>MSB</td><td>8</td><td>15,75</td><td>91</td><td>-1%</td><td>+88%</td><td class=g>●●●●●●●●</td></tr>
+<tr><td class=tk>VPL</td><td>8</td><td>101,00</td><td>88</td><td>-7%</td><td>+54%</td><td class=g>●●●●●●●●</td></tr>
+<tr><td class=tk>VIC</td><td>8</td><td>247,50</td><td>84</td><td>-7%</td><td>+108%</td><td class=g>●●●●●●●●</td></tr>
+<tr><td class=tk>VPI</td><td>8</td><td>61,80</td><td>76</td><td>-5%</td><td>+39%</td><td class=g>●●●●●●●●</td></tr>
+<tr><td class=tk>FRT</td><td>6</td><td>154,20</td><td>81</td><td>-10%</td><td>+54%</td><td class=g>●○○●●●●●</td></tr>
+<tr><td class=tk>ORS</td><td>6</td><td>14,30</td><td>81</td><td>-12%</td><td>+19%</td><td class=g>●●○●●○●●</td></tr>
+<tr><td class=tk>VJC</td><td>5</td><td>133,00</td><td>63</td><td>-20%</td><td>+19%</td><td class=g>●●●●○○●○</td></tr>
+<tr><td class=tk>STB</td><td>5</td><td>69,80</td><td>56</td><td>-10%</td><td>+54%</td><td class=g>○●●○●●●○</td></tr>
+<tr><td class=tk>NAB</td><td>5</td><td>12,10</td><td>52</td><td>-8%</td><td>+22%</td><td class=g>●●●●○○●○</td></tr>
+<tr><td class=tk>HDB</td><td>4</td><td>20,80</td><td>61</td><td>-12%</td><td>+17%</td><td class=g>○●●●○○●○</td></tr>
+<tr><td class=tk>NT2</td><td>4</td><td>22,75</td><td>61</td><td>-19%</td><td>+18%</td><td class=g>●○○●●○●○</td></tr>
+<tr><td class=tk>HCM</td><td>4</td><td>22,45</td><td>52</td><td>-17%</td><td>+37%</td><td class=g>○●●○○●●○</td></tr>
+<tr><td class=tk>GMD</td><td>4</td><td>48,00</td><td>46</td><td>-16%</td><td>+33%</td><td class=g>○●○●○●●○</td></tr>
+<tr><td class=tk>SBT</td><td>3</td><td>21,65</td><td>62</td><td>-10%</td><td>+13%</td><td class=g>○●○○●○●○</td></tr>
+<tr><td class=tk>SAB</td><td>3</td><td>43,90</td><td>60</td><td>-18%</td><td>+12%</td><td class=g>○●○○●○●○</td></tr>
+<tr><td class=tk>TCB</td><td>3</td><td>21,00</td><td>58</td><td>-16%</td><td>+14%</td><td class=g>○●○●○○●○</td></tr>
+<tr><td class=tk>BWE</td><td>3</td><td>42,15</td><td>58</td><td>-7%</td><td>+7%</td><td class=g>○●○○●○●○</td></tr>
+<tr><td class=tk>POW</td><td>3</td><td>12,65</td><td>58</td><td>-24%</td><td>+11%</td><td class=g>○●○○●○●○</td></tr>
+<tr><td class=tk>OCB</td><td>3</td><td>10,20</td><td>50</td><td>-11%</td><td>+14%</td><td class=g>○●●○○○●○</td></tr>
+<tr><td class=tk>VHM</td><td>3</td><td>54,90</td><td>48</td><td>-34%</td><td>+31%</td><td class=g>○●●○○●○○</td></tr>
+<tr><td class=tk>VPB</td><td>3</td><td>19,80</td><td>39</td><td>-20%</td><td>+8%</td><td class=g>○●○●○○●○</td></tr>
+<tr><td class=tk>PC1</td><td>2</td><td>18,00</td><td>80</td><td>-38%</td><td>+21%</td><td class=g>○○○○●○○●</td></tr>
+<tr><td class=tk>CMG</td><td>2</td><td>22,25</td><td>65</td><td>-47%</td><td>+32%</td><td class=g>○○○○●●○○</td></tr>
+<tr><td class=tk>KDC</td><td>2</td><td>50,00</td><td>63</td><td>-6%</td><td>+29%</td><td class=g>○●○○○○●○</td></tr>
+<tr><td class=tk>TPB</td><td>2</td><td>12,30</td><td>61</td><td>-21%</td><td>+11%</td><td class=g>○○○○●○●○</td></tr>
+<tr><td class=tk>SSB</td><td>2</td><td>14,80</td><td>57</td><td>-40%</td><td>+12%</td><td class=g>○●●○○○○○</td></tr>
+<tr><td class=tk>BMP</td><td>2</td><td>128,70</td><td>54</td><td>-25%</td><td>+19%</td><td class=g>○●○○○○●○</td></tr>
+<tr><td class=tk>CTD</td><td>2</td><td>67,10</td><td>53</td><td>-25%</td><td>+24%</td><td class=g>○○○○●○●○</td></tr>
+<tr><td class=tk>VNM</td><td>2</td><td>54,50</td><td>48</td><td>-22%</td><td>+8%</td><td class=g>○○○○●○●○</td></tr>
+<tr><td class=tk>ACB</td><td>2</td><td>19,90</td><td>43</td><td>-17%</td><td>+6%</td><td class=g>○●○○○○●○</td></tr>
+<tr><td class=tk>HDG</td><td>1</td><td>16,40</td><td>61</td><td>-42%</td><td>+16%</td><td class=g>○○○○●○○○</td></tr>
+<tr><td class=tk>VSH</td><td>1</td><td>39,20</td><td>61</td><td>-7%</td><td>+3%</td><td class=g>○○○○○○●○</td></tr>
+<tr><td class=tk>HSG</td><td>1</td><td>10,25</td><td>56</td><td>-22%</td><td>+15%</td><td class=g>○○○○○○●○</td></tr>
+<tr><td class=tk>HVN</td><td>1</td><td>21,70</td><td>56</td><td>-31%</td><td>+12%</td><td class=g>○●○○○○○○</td></tr>
+<tr><td class=tk>SIP</td><td>1</td><td>42,55</td><td>56</td><td>-25%</td><td>+4%</td><td class=g>○○○○○○●○</td></tr>
+<tr><td class=tk>DGC</td><td>1</td><td>34,10</td><td>51</td><td>-55%</td><td>+16%</td><td class=g>○○○○●○○○</td></tr>
+<tr><td class=tk>MSN</td><td>1</td><td>67,00</td><td>48</td><td>-21%</td><td>+10%</td><td class=g>○○○○○○●○</td></tr>
+<tr><td class=tk>MWG</td><td>1</td><td>69,30</td><td>48</td><td>-23%</td><td>+16%</td><td class=g>○○○○○○●○</td></tr>
+<tr><td class=tk>CTS</td><td>1</td><td>21,00</td><td>48</td><td>-29%</td><td>+11%</td><td class=g>○●○○○○○○</td></tr>
+<tr><td class=tk>SZC</td><td>1</td><td>18,80</td><td>46</td><td>-45%</td><td>+21%</td><td class=g>○○○○●○○○</td></tr>
+<tr><td class=tk>HPG</td><td>1</td><td>19,80</td><td>42</td><td>-24%</td><td>+4%</td><td class=g>○○○○○○●○</td></tr>
+<tr><td class=tk>MBB</td><td>1</td><td>18,15</td><td>34</td><td>-22%</td><td>+4%</td><td class=g>○○○○○○●○</td></tr>
+<tr><td class=tk>VIB</td><td>1</td><td>12,80</td><td>31</td><td>-20%</td><td>+1%</td><td class=g>○○○○○○●○</td></tr>
+<tr><td class=tk>DGW</td><td>1</td><td>37,20</td><td>31</td><td>-30%</td><td>+25%</td><td class=g>○○○●○○○○</td></tr>
+<tr><td class=tk>BSR</td><td>1</td><td>21,70</td><td>30</td><td>-42%</td><td>+69%</td><td class=g>○○○○○●○○</td></tr>
+<tr><td class=tk>PVT</td><td>1</td><td>17,50</td><td>27</td><td>-38%</td><td>+17%</td><td class=g>○○○●○○○○</td></tr>
+<tr><td class=tk>LPB</td><td>1</td><td>32,90</td><td>24</td><td>-43%</td><td>+4%</td><td class=g>○●○○○○○○</td></tr>
+<tr><td class=tk>KBC</td><td>0</td><td>26,80</td><td>62</td><td>-31%</td><td>+9%</td><td class=g>○○○○○○○○</td></tr>
+<tr><td class=tk>HAG</td><td>0</td><td>13,75</td><td>59</td><td>-28%</td><td>+4%</td><td class=g>○○○○○○○○</td></tr>
+<tr><td class=tk>EIB</td><td>0</td><td>15,70</td><td>52</td><td>-38%</td><td>+6%</td><td class=g>○○○○○○○○</td></tr>
+<tr><td class=tk>GVR</td><td>0</td><td>28,90</td><td>50</td><td>-36%</td><td>+19%</td><td class=g>○○○○○○○○</td></tr>
+<tr><td class=tk>HT1</td><td>0</td><td>12,40</td><td>50</td><td>-29%</td><td>+13%</td><td class=g>○○○○○○○○</td></tr>
+<tr><td class=tk>REE</td><td>0</td><td>43,85</td><td>48</td><td>-31%</td><td>+4%</td><td class=g>○○○○○○○○</td></tr>
+<tr><td class=tk>DCM</td><td>0</td><td>28,70</td><td>47</td><td>-42%</td><td>+3%</td><td class=g>○○○○○○○○</td></tr>
+<tr><td class=tk>PAN</td><td>0</td><td>16,30</td><td>47</td><td>-38%</td><td>+12%</td><td class=g>○○○○○○○○</td></tr>
+<tr><td class=tk>NKG</td><td>0</td><td>10,70</td><td>46</td><td>-28%</td><td>+21%</td><td class=g>○○○○○○○○</td></tr>
+<tr><td class=tk>VGC</td><td>0</td><td>39,05</td><td>46</td><td>-29%</td><td>+16%</td><td class=g>○○○○○○○○</td></tr>
+<tr><td class=tk>HHV</td><td>0</td><td>9,10</td><td>45</td><td>-36%</td><td>+4%</td><td class=g>○○○○○○○○</td></tr>
+<tr><td class=tk>TCX</td><td>0</td><td>27,10</td><td>43</td><td>-38%</td><td>+5%</td><td class=g>○○○○○○○○</td></tr>
+<tr><td class=tk>PHR</td><td>0</td><td>28,05</td><td>42</td><td>-30%</td><td>+6%</td><td class=g>○○○○○○○○</td></tr>
+<tr><td class=tk>EVF</td><td>0</td><td>10,70</td><td>41</td><td>-29%</td><td>+4%</td><td class=g>○○○○○○○○</td></tr>
+<tr><td class=tk>PVD</td><td>0</td><td>16,10</td><td>40</td><td>-38%</td><td>+20%</td><td class=g>○○○○○○○○</td></tr>
+<tr><td class=tk>VHC</td><td>0</td><td>45,25</td><td>40</td><td>-31%</td><td>+3%</td><td class=g>○○○○○○○○</td></tr>
+<tr><td class=tk>CTR</td><td>0</td><td>60,20</td><td>38</td><td>-38%</td><td>+10%</td><td class=g>○○○○○○○○</td></tr>
+<tr><td class=tk>HAH</td><td>0</td><td>45,85</td><td>38</td><td>-33%</td><td>+7%</td><td class=g>○○○○○○○○</td></tr>
+<tr><td class=tk>VTP</td><td>0</td><td>42,50</td><td>38</td><td>-48%</td><td>+10%</td><td class=g>○○○○○○○○</td></tr>
+<tr><td class=tk>SHB</td><td>0</td><td>10,20</td><td>37</td><td>-40%</td><td>+7%</td><td class=g>○○○○○○○○</td></tr>
+<tr><td class=tk>CTG</td><td>0</td><td>29,40</td><td>36</td><td>-31%</td><td>+5%</td><td class=g>○○○○○○○○</td></tr>
+<tr><td class=tk>GAS</td><td>0</td><td>69,30</td><td>36</td><td>-44%</td><td>+20%</td><td class=g>○○○○○○○○</td></tr>
+<tr><td class=tk>VND</td><td>0</td><td>13,30</td><td>36</td><td>-35%</td><td>+7%</td><td class=g>○○○○○○○○</td></tr>
+<tr><td class=tk>VSC</td><td>0</td><td>12,10</td><td>36</td><td>-57%</td><td>+4%</td><td class=g>○○○○○○○○</td></tr>
+<tr><td class=tk>VCG</td><td>0</td><td>13,60</td><td>35</td><td>-39%</td><td>+4%</td><td class=g>○○○○○○○○</td></tr>
+<tr><td class=tk>VIX</td><td>0</td><td>11,80</td><td>35</td><td>-44%</td><td>+8%</td><td class=g>○○○○○○○○</td></tr>
+<tr><td class=tk>VCB</td><td>0</td><td>48,00</td><td>34</td><td>-38%</td><td>+4%</td><td class=g>○○○○○○○○</td></tr>
+<tr><td class=tk>GEE</td><td>0</td><td>58,70</td><td>34</td><td>-57%</td><td>+4%</td><td class=g>○○○○○○○○</td></tr>
+<tr><td class=tk>SCS</td><td>0</td><td>38,20</td><td>34</td><td>-31%</td><td>+1%</td><td class=g>○○○○○○○○</td></tr>
+<tr><td class=tk>SSI</td><td>0</td><td>18,15</td><td>33</td><td>-34%</td><td>+6%</td><td class=g>○○○○○○○○</td></tr>
+<tr><td class=tk>NVL</td><td>0</td><td>9,98</td><td>33</td><td>-48%</td><td>+16%</td><td class=g>○○○○○○○○</td></tr>
+<tr><td class=tk>DBC</td><td>0</td><td>15,30</td><td>32</td><td>-41%</td><td>+3%</td><td class=g>○○○○○○○○</td></tr>
+<tr><td class=tk>DPM</td><td>0</td><td>17,10</td><td>32</td><td>-48%</td><td>+4%</td><td class=g>○○○○○○○○</td></tr>
+<tr><td class=tk>BID</td><td>0</td><td>24,50</td><td>31</td><td>-44%</td><td>+3%</td><td class=g>○○○○○○○○</td></tr>
+<tr><td class=tk>VRE</td><td>0</td><td>22,85</td><td>30</td><td>-39%</td><td>+12%</td><td class=g>○○○○○○○○</td></tr>
+<tr><td class=tk>BVH</td><td>0</td><td>55,00</td><td>30</td><td>-36%</td><td>+12%</td><td class=g>○○○○○○○○</td></tr>
+<tr><td class=tk>CII</td><td>0</td><td>12,00</td><td>30</td><td>-56%</td><td>+4%</td><td class=g>○○○○○○○○</td></tr>
+<tr><td class=tk>VCI</td><td>0</td><td>17,50</td><td>29</td><td>-43%</td><td>+5%</td><td class=g>○○○○○○○○</td></tr>
+<tr><td class=tk>GEX</td><td>0</td><td>18,50</td><td>28</td><td>-51%</td><td>+4%</td><td class=g>○○○○○○○○</td></tr>
+<tr><td class=tk>BCM</td><td>0</td><td>31,85</td><td>27</td><td>-62%</td><td>+5%</td><td class=g>○○○○○○○○</td></tr>
+<tr><td class=tk>FTS</td><td>0</td><td>16,80</td><td>26</td><td>-46%</td><td>+5%</td><td class=g>○○○○○○○○</td></tr>
+<tr><td class=tk>KDH</td><td>0</td><td>13,15</td><td>26</td><td>-57%</td><td>+4%</td><td class=g>○○○○○○○○</td></tr>
+<tr><td class=tk>PNJ</td><td>0</td><td>11,95</td><td>25</td><td>-87%</td><td>+5%</td><td class=g>○○○○○○○○</td></tr>
+<tr><td class=tk>PLX</td><td>0</td><td>29,25</td><td>24</td><td>-56%</td><td>+3%</td><td class=g>○○○○○○○○</td></tr>
+<tr><td class=tk>MCH</td><td>0</td><td>122,00</td><td>24</td><td>-31%</td><td>+2%</td><td class=g>○○○○○○○○</td></tr>
+<tr><td class=tk>FPT</td><td>0</td><td>47,60</td><td>23</td><td>-49%</td><td>+12%</td><td class=g>○○○○○○○○</td></tr>
+<tr><td class=tk>TCH</td><td>0</td><td>11,60</td><td>23</td><td>-36%</td><td>+25%</td><td class=g>○○○○○○○○</td></tr>
+<tr><td class=tk>DIG</td><td>0</td><td>9,15</td><td>21</td><td>-53%</td><td>+5%</td><td class=g>○○○○○○○○</td></tr>
+<tr><td class=tk>PDR</td><td>0</td><td>10,55</td><td>20</td><td>-52%</td><td>+3%</td><td class=g>○○○○○○○○</td></tr>
+<tr><td class=tk>DXG</td><td>0</td><td>9,94</td><td>18</td><td>-38%</td><td>+10%</td><td class=g>○○○○○○○○</td></tr>
+<tr><td class=tk>NLG</td><td>0</td><td>19,90</td><td>11</td><td>-42%</td><td>+6%</td><td class=g>○○○○○○○○</td></tr>
+<tr><td class=tk>IMP</td><td>0</td><td>28,40</td><td>7</td><td>-48%</td><td>+0%</td><td class=g>○○○○○○○○</td></tr>
+<tr><td class=tk>KOS</td><td>0</td><td>2,47</td><td>4</td><td>-94%</td><td>+8%</td><td class=g>○○○○○○○○</td></tr>
+</table></div>
+<p style="margin:8px 0 0;color:var(--muted);font-size:12.5px">PNJ và KOS giảm hơn 80% từ đỉnh, có thể do dữ liệu giá chưa điều chỉnh sau chia tách.</p>
+</details></div>
+</section>
+
+<footer style="margin-top:30px;padding-top:16px;border-top:3px solid var(--brand);font-size:12.5px;color:var(--muted)">
+<div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><b class="serif" style="font-size:18px;color:var(--ink)">IDB<span style="color:var(--brand)">·</span>HOSE</b><span>Dữ liệu chốt phiên 11/12/2026 · Nguồn: TCBS, HOSE</span></div>
+<p style="margin:10px 0 0;max-width:860px">Nội dung chỉ nhằm mục đích tham khảo và giáo dục, không phải khuyến nghị mua bán chứng khoán. Không có gì đảm bảo về hướng giá. Mỗi nhà đầu tư tự chịu trách nhiệm với quyết định của mình.</p>
+</footer>
+</main>
+<style>
+/* chống tràn ngang: grid item và khung bảng không được rộng hơn màn hình */
+.lead>*,.two>*,.mgrid>*,.picks>*,.feature>*,.rules>*,.stats>*{min-width:0}
+.tw{max-width:100%}
+main{overflow-x:clip}
+html,body{overflow-x:hidden}
+@media (max-width:640px){
+ body{font-size:15px}
+ .mast{padding-top:12px!important;align-items:flex-start!important}
+ .mast .serif{font-size:28px!important}
+ .topnav{flex-wrap:nowrap!important;overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:0 18px!important;padding-top:4px}
+ .topnav::-webkit-scrollbar{display:none}
+ .topnav a{padding:6px 0}
+ main{padding-top:16px!important}
+ .sh{flex-direction:column;align-items:flex-start!important;gap:2px}
+ .sh h2{font-size:19px!important}
+ table{font-size:13px}
+ th,td{padding:7px 8px}
+ td.tk{position:sticky;left:0;z-index:1;background:var(--paper)}
+ tr.hl td.tk{background:var(--hl)}
+ th.rk,td.rk{display:none}
+ .tw td.l{white-space:normal;min-width:180px}
+ .pick{padding:14px}
+ .ph h3{font-size:24px}
+ .feature .fl b{font-size:36px}
+ .ladder{margin:14px 18px 6px}
+}
+</style>
+</body>
+</html>
